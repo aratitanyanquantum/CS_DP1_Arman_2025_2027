@@ -9,26 +9,30 @@ public class Cylinders {
         Cylinder c3=new Cylinder(1,0);
         Cylinder c4=new Cylinder(89);
         Cylinder c5=new Cylinder();
-        System.out.println(Cylinder.count);
         Cylinder cylinders[]=new Cylinder[]{c1,c2,c3,c4,c5};
-
+        System.out.println(Cylinder.getCount());
     }
 }
 class Cylinder {
-    double radius;
-    double height;
-    static double pi=3.14;
-    static int count=0;
-    static void increaseCount(){
+    private double radius;
+    private double height;
+    private static double pi=3.14;
+    private static int count=0;
+
+    private static void increaseCount(){
         count++;
     }
-    Cylinder(double radius, double height) {
-        this.radius = radius;
-        this.height = height;
+    private static double checkValues(double a){
+        return Math.abs(a);
+    }
+
+    public Cylinder(double radius, double height) {
+        this.radius = checkValues(radius);
+        this.height = checkValues(height);
         increaseCount();
     }
     Cylinder(double radius) {
-        this.radius = radius;
+        this.radius = checkValues(radius);
         height = 1.0;
         increaseCount();
     }
@@ -38,16 +42,16 @@ class Cylinder {
         height = 1.0;
         increaseCount();
     }
-    static double areaFull(Cylinder a) {
+    public static double areaFull(Cylinder a) {
         return (2*pi*a.radius*a.radius)*2*pi*a.radius*a.height;
     }
-    static double areaSide(Cylinder a) {
+    private static double areaSide(Cylinder a) {
         return 2*pi*a.radius*a.height;
     }
-    static double areaBase(Cylinder a) {
+    private static double areaBase(Cylinder a) {
         return 2*pi*a.radius*a.radius;
     }
-    static double volume(Cylinder a) {
+    public static double volume(Cylinder a) {
         return (areaBase(a)/2)* a.height;
     }
 
@@ -56,7 +60,7 @@ class Cylinder {
         return a.radius == b.radius && a.height == b.height;
     }
 
-    static Cylinder secondSmallestVolume(Cylinder a[]) {
+    private static Cylinder secondSmallestVolume(Cylinder a[]) {
         double areas[]=new double[a.length];
         for (int i = 0; i < a.length; i++) {
             areas[i]=areaFull(a[i]);
@@ -71,6 +75,33 @@ class Cylinder {
         }
         return a[index];
     }
+
+    public static int getCount() {
+        return count;
+    }
+    public double getRadius() {
+        return this.radius;
+    }
+    public double getHeight() {
+        return this.radius;
+    }
+    public void setRadius(double radius) {
+        if (radius < 0) {
+            this.radius = checkValues(radius);
+        }
+    }
+    public void setHeight(double height) {
+        if (height < 0) {
+            this.height = checkValues(height);
+        }
+    }
+    public void getFullInfo(){
+        System.out.println("Radius: "+radius);
+        System.out.println("Height: "+height);
+        System.out.println("Volume: "+volume(this));
+        System.out.println("Full Area: "+areaFull(this));
+    }
+
 
 
 }
