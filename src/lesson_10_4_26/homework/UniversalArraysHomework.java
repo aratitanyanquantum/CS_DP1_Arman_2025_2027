@@ -26,44 +26,43 @@ public class UniversalArraysHomework {
     }
 }
 class UniversalArray{
-    private int size;
     private int [] arrayUniv;
-
+    private int count;
     Random rand=new Random();
 
     UniversalArray(int size){
-        this.size = size;
+        count = size;
         arrayUniv = new int[size];
     }
     UniversalArray(int a, int b, int c, int d, int e){
-        size=5;
+        count=5;
         arrayUniv=new int[]{a,b,c,d,e};
     }
     void initArray(){
-        if (size == 0){
-            size = 1;
-            arrayUniv = new int[size];
+        if (count <= 0){
+            count = 1;
+            arrayUniv = new int[count];
         }
-        for (int i = 0; i < size; i++){
+        for (int i = 0; i < arrayUniv.length; i++){
             arrayUniv[i] = rand.nextInt(1,21);
         }
     }
     void printArray(){
         System.out.println();
-        if (size<=0) System.out.println("Empty Array");
+        if (arrayUniv.length<=0) System.out.println("Empty Array");
         else {
-            for (int i = 0; i < size; i++){
+            for (int i = 0; i < arrayUniv.length; i++){
                 System.out.print(arrayUniv[i]+"  ");
             }
         }
     }
     void printMax(){
         System.out.println();
-        if (size<=0) System.out.println("Empty Array");
+        if (arrayUniv.length<=0) System.out.println("Empty Array");
         else {
             int max=arrayUniv[0];
             int maxIndex=0;
-            for (int i = 1; i < size; i++){
+            for (int i = 1; i < arrayUniv.length; i++){
                 if (arrayUniv[i]>max){
                     max=arrayUniv[i];
                     maxIndex=i;
@@ -74,11 +73,11 @@ class UniversalArray{
     }
     void printMin(){
         System.out.println();
-        if (size<=0) System.out.println("Empty Array");
+        if (arrayUniv.length<=0) System.out.println("Empty Array");
         else {
             int min=arrayUniv[0];
             int minIndex=0;
-            for (int i = 1; i < size; i++){
+            for (int i = 1; i < arrayUniv.length; i++){
                 if (arrayUniv[i]<min){
                     min=arrayUniv[i];
                     minIndex=i;
@@ -89,10 +88,10 @@ class UniversalArray{
     }
     void isPalindrome(){
         System.out.println();
-        if (size<=0) System.out.println("Empty Array");
+        if (arrayUniv.length<=0) System.out.println("Empty Array");
         else {
             boolean isPalindrome=true;
-            for (int i=0, j=size-1; i<size; i++){
+            for (int i=0, j=arrayUniv.length-1; i<arrayUniv.length; i++){
                 if (arrayUniv[i]!=arrayUniv[j]){
                     isPalindrome=false;
                     break;
@@ -103,8 +102,8 @@ class UniversalArray{
         }
     }
     private void bubbleSort(){
-        for (int i = 0; i < size- 1; i++) {
-            for (int j = 0; j < size- 1 - i; j++) {
+        for (int i = 0; i < arrayUniv.length- 1; i++) {
+            for (int j = 0; j < arrayUniv.length- 1 - i; j++) {
                 if (arrayUniv[j] > arrayUniv[j + 1]) {
                     int temp = arrayUniv[j];
                     arrayUniv[j] = arrayUniv[j + 1];
@@ -114,10 +113,10 @@ class UniversalArray{
         }
     }
     private void selectionSort(){
-        for (int i = 0; i < size - 1; i++) {
+        for (int i = 0; i < arrayUniv.length - 1; i++) {
             int minIndex = i;
 
-            for (int j = i + 1; j < size; j++) {
+            for (int j = i + 1; j < arrayUniv.length; j++) {
                 if (arrayUniv[j] < arrayUniv[minIndex]) {
                     minIndex = j;
                 }
@@ -130,10 +129,10 @@ class UniversalArray{
     }
     void isPartOfArray(int target){
         System.out.println();
-        if (size<=0) System.out.println("Empty Array");
+        if (arrayUniv.length<=0) System.out.println("Empty Array");
         else {
             boolean isPartOfArray=false;
-            for (int i=0; i<size; i++){
+            for (int i=0; i<arrayUniv.length; i++){
                 if (arrayUniv[i]==target) {
                     isPartOfArray=true;
                     break;
@@ -144,19 +143,19 @@ class UniversalArray{
     }
     void maximumCount(){
         System.out.println();
-        if (size<=0) System.out.println("Empty Array");
+        if (arrayUniv.length<=0) System.out.println("Empty Array");
         else {
             int maxCount=1;
             int element=arrayUniv[0];
-            for (int i=0; i<size; i++){
-                int count=1;
-                for (int j=0; j<size; j++){
-                    if (arrayUniv[i]==arrayUniv[j] && i!=j){
-                        count++;
+            for (int i=0; i< arrayUniv.length; i++){
+                int countLocal=1;
+                for (int j=0; j< arrayUniv.length; j++){
+                    if (arrayUniv[i]==arrayUniv[j] && i!=j && arrayUniv[j]!=0){
+                        countLocal++;
                     }
                 }
-                if  (count>maxCount){
-                    maxCount=count;
+                if  (countLocal>maxCount){
+                    maxCount=countLocal;
                     element=arrayUniv[i];
                 }
             }
@@ -170,35 +169,37 @@ class UniversalArray{
     }
     void addElement(int a){
         System.out.println();
-        if (size<=0) {
-            size++;
-            arrayUniv=new int[]{a};
+        if (count<=0) {
+            count=1;
+            arrayUniv=new int[]{count};
 
         }
         else {
-            int[] temp = new int[size];
-            for (int i = 0; i < size; i++) {
-                temp[i] = arrayUniv[i];
+            if (count==arrayUniv.length) {
+                int[] temp = new int[arrayUniv.length];
+                for (int i = 0; i < arrayUniv.length; i++) {
+                    temp[i] = arrayUniv[i];
+                }
+                arrayUniv=new int[arrayUniv.length*2];
+                for (int i = 0; i < temp.length; i++) {
+                    arrayUniv[i]=temp[i];
+                }
+                arrayUniv[temp.length]=a;
             }
-            size++;
-            arrayUniv=new int[size];
-            for (int i = 0; i < size-1; i++) {
-                arrayUniv[i]=temp[i];
-            }
-            arrayUniv[size-1]=a;
+            count++;
         }
     }
     void deleteLastElement(){
         System.out.println();
-        if (size<=0) System.out.print("Empty Array");
+        if (arrayUniv.length<=0) System.out.print("Empty Array");
         else {
-            size--;
-            int[] temp = new int[size];
-            for (int i = 0; i < size; i++) {
+            count--;
+            int[] temp = new int[count];
+            for (int i = 0; i < temp.length; i++) {
                 temp[i] = arrayUniv[i];
             }
-            arrayUniv=new int[size];
-            for (int i = 0; i < size; i++) {
+            arrayUniv=new int[count];
+            for (int i = 0; i < count; i++) {
                 arrayUniv[i] = temp[i];
             }
 

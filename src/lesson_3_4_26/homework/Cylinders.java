@@ -2,7 +2,7 @@ package lesson_3_4_26.homework;
 
 import java.util.Arrays;
 
-public class Cylinders {
+public class  Cylinders {
     public static void main() {
         Cylinder c1=new Cylinder(45,23);
         Cylinder c2=new Cylinder(2,3);
@@ -11,6 +11,11 @@ public class Cylinders {
         Cylinder c5=new Cylinder();
         Cylinder cylinders[]=new Cylinder[]{c1,c2,c3,c4,c5};
         System.out.println(Cylinder.getCount());
+        System.out.println();
+        Test t=new Test(99);
+        t.modify(t);
+        System.out.println(t.a);
+
     }
 }
 class Cylinder {
@@ -104,4 +109,13 @@ class Cylinder {
 
 
 
+}
+class Test{
+    int a;
+    Test(int a) {
+        this.a = a;
+    }
+    void modify(Test obj){
+        obj=new Test(99);
+    }
 }
