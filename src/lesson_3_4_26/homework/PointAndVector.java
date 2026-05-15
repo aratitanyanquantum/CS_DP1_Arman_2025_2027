@@ -1,3 +1,5 @@
+package lesson_3_4_26.homework;
+
 import java.util.Arrays;
 
 public class PointAndVector {
@@ -54,8 +56,8 @@ class Point{
         }
     }
     double distancePoint(Point a){
-        return Math.sqrt(Math.pow(x-a.x, 2)+Math.pow(y-a.y, 2));
-    }
+            return Math.sqrt(Math.pow(x-a.x, 2)+Math.pow(y-a.y, 2));
+        }
     Point bigPoint() {
         return new Point(this.x * 4, this.y * 4);
     }
