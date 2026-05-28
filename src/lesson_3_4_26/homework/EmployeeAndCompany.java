@@ -1,3 +1,5 @@
+package lesson_3_4_26.homework;
+
 public class EmployeeAndCompany {
     public static void main() {
         Employee employee1=new Employee(100, "Joseph", "Stalin", 71,true, 25, 29990, false, "Government");
